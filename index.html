@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title><style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #0f0f0f, #1a1a1a);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    color: #ff4d6d;
+    animation: floatUp 6s linear infinite;
+}
+@keyframes floatUp {
+    0% {transform: translateY(100vh) scale(0.5);}
+    100% {transform: translateY(-10vh) scale(1.2);}
+}
+
+/* Container */
+.container {
+    padding: 30px;
+}
+
+/* Typewriter */
+.message {
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 20px;
+    border-right: 2px solid white;
+    white-space: pre-line;
+    overflow: hidden;
+}
+
+/* Gallery */
+.gallery {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gallery img {
+    width: 90%;
+    max-width: 300px;
+    border-radius: 15px;
+    margin: 12px 0;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* Fade-in animation */
+.fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Timeline */
+.timeline {
+    margin-top: 40px;
+    text-align: left;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.timeline-item {
+    margin: 20px 0;
+    padding: 10px;
+    border-left: 2px solid #ff4d6d;
+}
+.timeline-item span {
+    color: #ff4d6d;
+    font-weight: bold;
+}
+</style></head><body><!-- YouTube Music --><iframe width="0" height="0"
+src="https://www.youtube.com/embed/kFFPA_NGPYs?autoplay=1&loop=1&playlist=YOUR_VIDEO_ID"
+frameborder="0" allow="autoplay"></iframe><div class="container">
+    <h1>Happy Mother's Day ❤️</h1><div class="message" id="typeText"></div>
+
+<!-- Photos -->
+<div class="gallery">
+    <img class="fade-in" src="20260411_142433.jpg">
+    <img class="fade-in" src="20260411_180432.jpg">
+    <img class="fade-in" src="IMG_20260329_233657_029.webp">
+    <img class="fade-in" src="IMG-20260214-WA0096.jpg">
+    <img class="fade-in" src="IMG-20260218-WA0033.jpg">
+    <img class="fade-in" src="Snapchat-86297686.jpg">
+    <img class="fade-in" src="Snapchat-204861709.jpg">
+</div>
+
+<!-- Timeline -->
+<div class="timeline">
+    <h2>Our Story ❤️</h2>
+
+    <div class="timeline-item">
+        <span>December 25th</span><br>
+        The night we met… at my house party. The beginning of everything.
+    </div>
+
+    <div class="timeline-item">
+        <span>After That Night</span><br>
+        We started talking, laughing, and slowly fell for each other.
+    </div>
+
+    <div class="timeline-item">
+        <span>Through Everything</span><br>
+        People tried to break us apart… but we stayed strong.
+    </div>
+
+    <div class="timeline-item">
+        <span>Now</span><br>
+        Stronger than ever, choosing each other every day.
+    </div>
+
+    <div class="timeline-item">
+        <span>The Future</span><br>
+        I see you as the mother of my kids… and that’s a future I truly want.
+    </div>
+</div>
+
+</div><script>
+// TYPEWRITER MESSAGE
+const text = `Happy Mother’s Day, my love ❤️
+
+It all started on December 25th… a night that changed everything for me.
+
+Since that day, loving you has been the easiest and most beautiful thing I’ve ever done.
+
+We’ve been tested… people tried to break us apart, but we stayed strong.
+
+And today, I don’t just see you as my girlfriend…
+I see you as the future mother of my children.
+
+You are my peace, my home, my everything.
+
+I love you endlessly ❤️`;
+
+let i = 0;
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typeText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+typeWriter();
+
+// FLOATING HEARTS
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+setInterval(createHeart, 300);
+
+// FADE IN ON SCROLL
+const faders = document.querySelectorAll('.fade-in');
+
+const appearOptions = {
+    threshold: 0.2
+};
+
+const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+    entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+    });
+}, appearOptions);
+
+faders.forEach(fader => {
+    appearOnScroll.observe(fader);
+});
+</script></body>
+</html>
